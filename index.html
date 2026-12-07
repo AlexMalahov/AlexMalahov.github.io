@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Малахов Александр — QA Engineer (Manual + API)</title>
+<style>
+  :root{
+    --ink:#0f172a;
+    --ink-2:#334155;
+    --muted:#64748b;
+    --line:#e2e8f0;
+    --soft:#f8fafc;
+    --accent:#1d4ed8;
+    --accent-soft:#eef2ff;
+    --accent-2:#0f766e;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:#eef1f6;
+    color:var(--ink);
+    font-family:"Inter","SF Pro Text",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:14px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  .page{
+    max-width:960px;
+    margin:28px auto;
+    background:#fff;
+    border-radius:18px;
+    box-shadow:0 24px 60px -24px rgba(15,23,42,.28), 0 2px 6px rgba(15,23,42,.05);
+    overflow:hidden;
+  }
+
+  /* ---------- header ---------- */
+  .head{
+    position:relative;
+    padding:34px 40px 26px;
+    background:
+      radial-gradient(900px 240px at 100% -40%, rgba(37,99,235,.16), transparent 60%),
+      linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);
+    border-bottom:1px solid var(--line);
+  }
+  .head-top{display:flex;gap:26px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+  .name{
+    margin:0;
+    font-size:34px;
+    line-height:1.12;
+    letter-spacing:-.02em;
+    font-weight:750;
+  }
+  .role{
+    margin:8px 0 0;
+    font-size:16px;
+    font-weight:600;
+    color:var(--accent);
+    letter-spacing:.01em;
+  }
+  .role span{color:var(--muted);font-weight:500}
+  .badge{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:7px 12px;border-radius:999px;
+    background:#ecfdf5;color:#065f46;
+    font-size:12.5px;font-weight:650;white-space:nowrap;
+    border:1px solid #bbf7d0;
+  }
+  .badge .dot{width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.18)}
+  .contacts{
+    display:flex;flex-wrap:wrap;gap:10px 22px;
+    margin-top:18px;
+    color:var(--ink-2);
+    font-size:13.5px;
+  }
+  .contacts a,.contacts span{display:inline-flex;align-items:center;gap:7px}
+  .contacts svg{width:15px;height:15px;color:var(--muted);flex:none}
+  .salary{
+    margin-top:14px;font-size:13.5px;color:var(--ink-2);
+  }
+  .salary b{color:var(--ink)}
+
+  /* ---------- stats ---------- */
+  .stats{
+    display:grid;grid-template-columns:repeat(5,1fr);gap:1px;
+    background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  }
+  .stat{background:#fff;padding:14px 16px 13px}
+  .stat b{display:block;font-size:20px;line-height:1.1;letter-spacing:-.02em}
+  .stat span{display:block;margin-top:3px;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+
+  /* ---------- layout ---------- */
+  .body{display:grid;grid-template-columns:1fr 300px;gap:0}
+  .main{padding:28px 36px 34px 40px;min-width:0}
+  .side{padding:28px 28px 34px 24px;border-left:1px solid var(--line);background:linear-gradient(180deg,#fcfdff,#f8fafc)}
+
+  h2{
+    display:flex;align-items:center;gap:10px;
+    margin:0 0 14px;
+    font-size:12px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);
+  }
+  h2::after{content:"";flex:1;height:1px;background:var(--line)}
+  h2 .n{color:var(--accent);font-weight:800}
+
+  /* ---------- job ---------- */
+  .job{margin:0 0 24px;break-inside:avoid}
+  .job:last-child{margin-bottom:0}
+  .job-head{display:flex;gap:14px;justify-content:space-between;align-items:flex-start}
+  .job-title{margin:0;font-size:16px;font-weight:750;letter-spacing:-.01em}
+  .job-title .from{color:var(--muted);font-weight:500}
+  .job-org{margin:3px 0 0;font-size:13.5px;color:var(--ink-2)}
+  .job-org b{color:var(--ink);font-weight:650}
+  .job-org .sep{color:#cbd5e1;padding:0 6px}
+  .period{
+    flex:none;font-size:12.5px;color:var(--ink-2);font-weight:600;
+    background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:3px 9px;white-space:nowrap;
+  }
+  .products{
+    margin:10px 0 10px;padding:9px 12px;
+    background:var(--accent-soft);border-left:3px solid var(--accent);
+    border-radius:0 8px 8px 0;
+    font-size:12.8px;color:#1e293b;
+  }
+  .products b{color:#1e3a8a}
+  ul.bullets{margin:8px 0 0;padding:0;list-style:none}
+  ul.bullets li{position:relative;padding-left:16px;margin:5px 0;color:var(--ink-2);font-size:13.4px}
+  ul.bullets li::before{
+    content:"";position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;
+    background:var(--accent);opacity:.55;
+  }
+  ul.bullets li b{color:var(--ink);font-weight:650}
+
+  /* ---------- sidebar ---------- */
+  .card{margin:0 0 22px}
+  .card:last-child{margin-bottom:0}
+  .card h3{
+    margin:0 0 10px;font-size:11.5px;font-weight:750;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted);
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{
+    font-size:11.8px;font-weight:600;color:#1e293b;
+    background:#fff;border:1px solid var(--line);border-radius:7px;padding:3px 8px;
+  }
+  .chip.core{background:var(--accent-soft);border-color:#c7d2fe;color:#1e3a8a}
+  .skill-group{margin:0 0 12px}
+  .skill-group:last-child{margin-bottom:0}
+  .skill-label{font-size:11.5px;color:var(--muted);margin:0 0 5px;font-weight:600}
+  .kv{margin:0;font-size:13px;color:var(--ink-2)}
+  .kv b{color:var(--ink)}
+  .kv + .kv{margin-top:6px}
+  .note{font-size:12.2px;color:var(--muted);margin:8px 0 0}
+
+  /* ---------- footer ---------- */
+  .foot{
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    padding:16px 40px;border-top:1px solid var(--line);background:#fbfcfe;
+    font-size:11.5px;color:var(--muted);
+  }
+
+  /* ---------- print ---------- */
+  @page{size:A4;margin:10mm 11mm}
+  @media print{
+    body{background:#fff;font-size:9.2pt;line-height:1.45}
+    .page{max-width:none;margin:0;border-radius:0;box-shadow:none}
+    .head{padding:0 0 10px;background:#fff;border-bottom:1px solid #e2e8f0}
+    .head-top{gap:12px}
+    .name{font-size:25pt}
+    .role{font-size:11.5pt;margin-top:4px}
+    .contacts{margin-top:10px;font-size:9.2pt;gap:6px 16px}
+    .salary{margin-top:8px;font-size:9.2pt}
+    .badge{font-size:8.6pt;padding:4px 9px}
+    .stats{grid-template-columns:repeat(5,1fr);border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0}
+    .stat{padding:8px 10px}
+    .stat b{font-size:13pt}
+    .stat span{font-size:7.6pt}
+    .body{display:block}
+    .main{padding:14px 0 0}
+    .side{display:flex;flex-wrap:wrap;gap:0 20px;padding:12px 0 0;background:#fff;
+          border-left:0;border-top:1px solid #e2e8f0;margin-top:10px}
+    .side .card{width:calc(50% - 10px);break-inside:avoid}
+    h2{margin-bottom:9px;font-size:9pt}
+    .job{margin-bottom:11px;break-inside:auto}
+    .job-head{break-after:avoid}
+    ul.bullets li{break-inside:avoid}
+    h2{break-after:avoid}
+    .job-title{font-size:11pt}
+    .period{font-size:8.4pt;padding:2px 7px}
+    .products{margin:6px 0 7px;padding:6px 9px;font-size:8.6pt}
+    ul.bullets li{font-size:9pt;margin:3px 0}
+    .card{margin-bottom:12px}
+    .card h3{font-size:8.4pt;margin-bottom:6px}
+    .chip{font-size:8.2pt;padding:2px 6px}
+    .kv{font-size:8.8pt}
+    .note{font-size:8.2pt}
+    .foot{padding:8px 0;font-size:8pt}
+    a{color:inherit;text-decoration:none}
+    .badge{background:#fff;border-color:#cbd5e1}
+  }
+  @media screen and (max-width:860px){
+    .page{margin:0;border-radius:0}
+    .body{grid-template-columns:1fr}
+    .side{border-left:0;border-top:1px solid var(--line)}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .head,.main,.side{padding-left:22px;padding-right:22px}
+    .name{font-size:27px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="head">
+    <div class="head-top">
+      <div>
+        <h1 class="name">Малахов Александр Владимирович</h1>
+        <p class="role">QA Engineer (Manual + API) <span>· middle</span></p>
+      </div>
+      <div class="badge"><span class="dot"></span>Открыт к предложениям · удалённо</div>
+    </div>
+
+    <div class="contacts">
+      <a href="tel:+79934426855">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+        +7 (993) 442-68-55
+      </a>
+      <a href="mailto:nekord.song@yandex.ru">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg>
+        nekord.song@yandex.ru
+      </a>
+      <span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        Калининград, UTC+2 · удалённо
+      </span>
+      <span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20Z"/></svg>
+        Гражданство РФ · оформление: ТК РФ, ИП, самозанятость
+      </span>
+    </div>
+
+    <div class="salary">Ожидания: <b>140 000 ₽ на руки</b> · полная занятость · командировки: нет</div>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><b>7 лет 5 мес</b><span>опыт в IT</span></div>
+    <div class="stat"><b>1121</b><span>тест-кейс</span></div>
+    <div class="stat"><b>1683</b><span>прогона, ~92% pass</span></div>
+    <div class="stat"><b>~820</b><span>автотестов</span></div>
+    <div class="stat"><b>1025</b><span>задач в трекере</span></div>
+  </div>
+
+  <div class="body">
+    <main class="main">
+
+      <h2><span class="n">01</span> Опыт работы</h2>
+
+      <article class="job">
+        <div class="job-head">
+          <div>
+            <h3 class="job-title">QA Engineer / Инженер по тестированию</h3>
+            <p class="job-org"><b>ООО «Энди»</b><span class="sep">·</span>endicomp.ru<span class="sep">·</span>удалённо</p>
+          </div>
+          <div class="period">дек 2025 — ноя 2026</div>
+        </div>
+
+        <div class="products">
+          <b>Продукты:</b> B2C-платформа экскурсий и виртуальных туров · VR-сервис для медицины ·
+          сервис 3D-моделей · B2B CRM для туристических компаний.
+        </div>
+
+        <ul class="bullets">
+          <li><b>API:</b> проверка методов по Swagger/OpenAPI — контракты и схемы ответов, коды 200/403/422/500,
+              валидация, пагинация, поиск и фильтры; локализовал причины ошибок по логам и ответам сервиса.</li>
+          <li><b>Интеграции:</b> подключение площадок-агрегаторов, импорт каталога, сопоставление экскурсий,
+              двусторонняя синхронизация заявок и сообщений, вебхуки; уведомления о заявках в мессенджерах.</li>
+          <li><b>Заявки и бронирования:</b> жизненный цикл заявки, карточки и шахматка, статусы, ручная отмена
+              с сохранением причины; сверка данных бэкенда и интерфейса.</li>
+          <li><b>Роли и доступы:</b> суперадмин и админ, права на разделы, подтверждение доступа, авторизация
+              и восстановление пароля.</li>
+          <li><b>Отчёты и данные:</b> корректность отчётов, выгрузок и их ошибок; проверка связей внешних заказов
+              с внутренними бронированиями и дублей в БД.</li>
+          <li><b>Контент и 3D:</b> модерация и публикация сценариев, формы редактирования, 3D-ассеты, переходы
+              панорам; проверка вёрстки по макетам в разных браузерах.</li>
+          <li><b>Тест-документация:</b> 1121 тест-кейс и 1683 прогона — шаги, ожидаемый и фактический результат,
+              скриншоты, приоритеты; pass rate ~92%, регресс перед релизами.</li>
+          <li><b>Автотесты:</b> три pytest-проекта (GitLab CI и GitHub Actions) — 194, 315 и ~315 проверок:
+              контракты OpenAPI, интеграции с БД, smoke/negative-маркеры, HTML-отчёты, прогон 10–12 минут.</li>
+          <li><b>Как делал автотесты:</b> код генерировал и дорабатывал с AI-ассистентами (GitHub Copilot,
+              Claude, DeepSeek); покрытие и сценарии проектировал сам, результат проверял прогонами и ревью диффов.</li>
+          <li><b>Результат:</b> 1025 задач в трекере и около 1380 часов за период сотрудничества.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <div>
+            <h3 class="job-title">Специалист технической поддержки <span class="from">→</span> QA Engineer</h3>
+            <p class="job-org"><b>FunFlow</b> (ООО «Мобильные Игровые Решения»)<span class="sep">·</span>Москва</p>
+          </div>
+          <div class="period">окт 2021 — ноя 2025</div>
+        </div>
+
+        <div class="products">
+          <b>Продукт:</b> B2C-стриминговая платформа с собственной валютой и цифровыми товарами —
+          подписки, покупки, внутренний баланс, воспроизведение контента.
+        </div>
+
+        <ul class="bullets">
+          <li><b>Техподдержка:</b> разбирал обращения по оплате, доступам и воспроизведению контента;
+              воспроизводил проблемы по логам и тикетам, передавал в разработку с шагами, окружением
+              и ожидаемым результатом.</li>
+          <li><b>Цифровые товары и валюта:</b> покупка, начисление и списание внутренней валюты, возвраты,
+              повторные списания, идемпотентность платежей; сверял баланс пользователя с данными в БД.</li>
+          <li><b>Подписки и балансы:</b> активация и продление подписок, промокоды и бонусы, граничные случаи —
+              просрочка, отмена, повторная активация; правил балансы и подписки во внутренней админке.</li>
+          <li><b>Стриминг:</b> воспроизведение контента на разных устройствах и в браузерах, переключение
+              качества, поведение при сбоях сети и ошибках CDN.</li>
+          <li><b>Аналитика и события:</b> проверял корректность событий и отсутствие дублей в трекинге —
+              по этим данным считались конверсии покупок и удержание.</li>
+          <li><b>Требования и приёмка:</b> сценарии, ограничения и негативные ветки — до передачи задачи
+              в разработку; критерии готовности и приёмки формулировал вместе с командой.</li>
+          <li><b>Результат:</b> вырос из техподдержки в тестирование продукта; сократил возвраты задач
+              на доработку за счёт проработки требований и негативных сценариев.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <div>
+            <h3 class="job-title">Менеджер по логистике</h3>
+            <p class="job-org"><b>Hegelmann</b><span class="sep">·</span>Латвия</p>
+          </div>
+          <div class="period">июн 2017 — авг 2019</div>
+        </div>
+        <ul class="bullets">
+          <li>Контроль отгрузок и сроков доставки, проверка транспортной документации, работа с отклонениями
+              и отчётностью. Опыт работы с большим объёмом данных и внешними контрагентами.</li>
+        </ul>
+      </article>
+
+    </main>
+
+    <aside class="side">
+
+      <section class="card">
+        <h3>Профиль</h3>
+        <ul class="bullets" style="margin-top:2px">
+          <li>4 года в продуктовой команде B2C-стриминга — от техподдержки до QA.</li>
+          <li>Год в продуктовой QA: B2C-платформа с 3D/VR и B2B CRM с интеграциями.</li>
+          <li>~820 автотестов в трёх pytest-проектах, прогоны в CI, HTML-отчёты.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h3>Ключевые навыки</h3>
+        <div class="chips">
+          <span class="chip core">Ручное тестирование</span>
+          <span class="chip core">Тест-дизайн</span>
+          <span class="chip core">Тест-кейсы и чек-листы</span>
+          <span class="chip core">Баг-репорты</span>
+          <span class="chip core">REST API</span>
+          <span class="chip core">Postman</span>
+          <span class="chip core">Swagger/OpenAPI</span>
+          <span class="chip core">SQL (PostgreSQL)</span>
+          <span class="chip core">DevTools</span>
+          <span class="chip core">Jira</span>
+          <span class="chip core">Pytest</span>
+          <span class="chip core">Playwright</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>Автоматизация</h3>
+        <div class="skill-group">
+          <p class="skill-label">Стек</p>
+          <div class="chips">
+            <span class="chip">pytest</span>
+            <span class="chip">requests</span>
+            <span class="chip">jsonschema</span>
+            <span class="chip">pytest-html</span>
+            <span class="chip">xdist</span>
+            <span class="chip">Allure</span>
+            <span class="chip">Playwright</span>
+            <span class="chip">Locust</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <p class="skill-label">Инфраструктура</p>
+          <div class="chips">
+            <span class="chip">Git</span>
+            <span class="chip">GitLab CI</span>
+            <span class="chip">GitHub Actions</span>
+            <span class="chip">Docker</span>
+            <span class="chip">Linux</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>Домен</h3>
+        <p class="kv">B2C-стриминг: подписки, цифровые товары, валюта, платежи</p>
+        <p class="kv">B2B CRM: заявки, брони, интеграции с агрегаторами</p>
+        <p class="kv">Туристические площадки, 3D/VR-контент</p>
+      </section>
+
+      <section class="card">
+        <h3>Инструменты ИИ</h3>
+        <p class="kv">GitHub Copilot · Claude · DeepSeek — генерация и доработка автотестов,
+          разбор логов, ревью изменений</p>
+        <p class="note">Покрытие и сценарии проектирую сам, результат проверяю прогонами и ревью диффов.</p>
+      </section>
+
+      <section class="card">
+        <h3>Образование</h3>
+        <p class="kv"><b>Высшее, 2017</b></p>
+        <p class="kv">Филиал Санкт-Петербургского государственного университета сервиса и экономики, Псков</p>
+        <p class="kv">«Менеджмент», менеджер по управлению проектами</p>
+      </section>
+
+      <section class="card">
+        <h3>Языки</h3>
+        <p class="kv">Русский — родной</p>
+        <p class="kv">Английский — B1: читаю техническую документацию, веду переписку</p>
+      </section>
+
+    </aside>
+  </div>
+
+  <footer class="foot">
+    <span>Малахов Александр Владимирович · QA Engineer (Manual + API)</span>
+    <span>+7 (993) 442-68-55 · nekord.song@yandex.ru · Калининград</span>
+  </footer>
+
+</div>
+</body>
+</html>
