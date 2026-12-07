@@ -108,6 +108,12 @@
   h2::after{content:"";flex:1;height:1px;background:var(--line)}
   h2 .n{color:var(--accent);font-weight:800}
 
+  .about{margin:0 0 22px}
+  .about p{margin:0 0 8px;color:var(--ink-2);font-size:13.4px}
+  .about p:last-child{margin-bottom:0}
+  .about .linkline{margin-top:10px;font-size:13px;color:var(--muted)}
+  .about .linkline a{font-weight:650}
+
   /* ---------- job ---------- */
   .job{margin:0 0 24px;break-inside:avoid}
   .job:last-child{margin-bottom:0}
@@ -226,10 +232,7 @@
     </div>
 
     <div class="contacts">
-      <a href="tel:+79934426855">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
-        +7 (993) 442-68-55
-      </a>
+      
       <a href="mailto:nekord.song@yandex.ru">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg>
         nekord.song@yandex.ru
@@ -258,7 +261,20 @@
   <div class="body">
     <main class="main">
 
-      <h2><span class="n">01</span> Опыт работы</h2>
+      <h2><span class="n">01</span> Обо мне</h2>
+
+      <div class="about">
+        <p>QA-инженер (Manual + API): 4 года в продуктовой команде B2C-стриминговой платформы — от техподдержки
+        до тестирования, затем год в продуктовой QA: B2C-платформа с 3D/VR-контентом и B2B CRM с интеграциями.
+        Знаю продукт и данные изнутри: платежи, внутренняя валюта, подписки, отчётность.</p>
+        <p>Веду API-, интеграционное и UI-тестирование: контракты REST, коды ответов, валидация, авторизация,
+        обработка 401/403/500, идемпотентность, статусные модели. Пишу тест-кейсы и чек-листы, локализую дефекты
+        через DevTools, логи и SQL, довожу баг-репорты до закрытия. Автотесты собираю с AI-ассистентами:
+        около 820 проверок в трёх pytest-проектах (API, контракты OpenAPI, интеграции с БД), прогоны в CI.</p>
+        <p class="linkline">Резюме онлайн: <a href="https://alexmalahov.github.io/">alexmalahov.github.io</a></p>
+      </div>
+
+      <h2><span class="n">02</span> Опыт работы</h2>
 
       <article class="job">
         <div class="job-head">
@@ -348,14 +364,7 @@
 
     <aside class="side">
 
-      <section class="card">
-        <h3>Профиль</h3>
-        <ul class="bullets" style="margin-top:2px">
-          <li>4 года в продуктовой команде B2C-стриминга — от техподдержки до QA.</li>
-          <li>Год в продуктовой QA: B2C-платформа с 3D/VR и B2B CRM с интеграциями.</li>
-          <li>~820 автотестов в трёх pytest-проектах, прогоны в CI, HTML-отчёты.</li>
-        </ul>
-      </section>
+
 
       <section class="card">
         <h3>Ключевые навыки</h3>
@@ -434,7 +443,7 @@
 
   <footer class="foot">
     <span>Малахов Александр Владимирович · QA Engineer (Manual + API)</span>
-    <span>+7 (993) 442-68-55 · nekord.song@yandex.ru · Калининград</span>
+    <span>nekord.song@yandex.ru · Калининград · <a href="https://alexmalahov.github.io/">alexmalahov.github.io</a></span>
   </footer>
 
 </div>
