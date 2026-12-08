@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Малахов Александр — QA Engineer (Manual + API)</title>
+<link rel="alternate" hreflang="ru" href="https://alexmalahov.github.io/">
+<link rel="alternate" hreflang="en" href="https://alexmalahov.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://alexmalahov.github.io/">
+<meta name="description" content="Малахов Александр — QA Engineer (Manual + API): API- и UI-тестирование, pytest-автотесты, интеграции, B2C и B2B продукты.">
 <style>
   :root{
     --ink:#0f172a;
@@ -217,6 +221,225 @@
     .head,.main,.side{padding-left:22px;padding-right:22px}
     .name{font-size:27px}
   }
+
+  :root{
+    --ink:#0f172a;
+    --ink-2:#334155;
+    --muted:#64748b;
+    --line:#e2e8f0;
+    --soft:#f8fafc;
+    --accent:#1d4ed8;
+    --accent-soft:#eef2ff;
+    --accent-2:#0f766e;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:#eef1f6;
+    color:var(--ink);
+    font-family:"Inter","SF Pro Text",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:14px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  .page{
+    max-width:960px;
+    margin:28px auto;
+    background:#fff;
+    border-radius:18px;
+    box-shadow:0 24px 60px -24px rgba(15,23,42,.28), 0 2px 6px rgba(15,23,42,.05);
+    overflow:hidden;
+  }
+
+  /* ---------- header ---------- */
+  .head{
+    position:relative;
+    padding:34px 40px 26px;
+    background:
+      radial-gradient(900px 240px at 100% -40%, rgba(37,99,235,.16), transparent 60%),
+      linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);
+    border-bottom:1px solid var(--line);
+  }
+  .head-top{display:flex;gap:26px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+  .name{
+    margin:0;
+    font-size:34px;
+    line-height:1.12;
+    letter-spacing:-.02em;
+    font-weight:750;
+  }
+  .role{
+    margin:8px 0 0;
+    font-size:16px;
+    font-weight:600;
+    color:var(--accent);
+    letter-spacing:.01em;
+  }
+  .role span{color:var(--muted);font-weight:500}
+  .badge{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:7px 12px;border-radius:999px;
+    background:#ecfdf5;color:#065f46;
+    font-size:12.5px;font-weight:650;white-space:nowrap;
+    border:1px solid #bbf7d0;
+  }
+  .badge .dot{width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.18)}
+  .contacts{
+    display:flex;flex-wrap:wrap;gap:10px 22px;
+    margin-top:18px;
+    color:var(--ink-2);
+    font-size:13.5px;
+  }
+  .contacts a,.contacts span{display:inline-flex;align-items:center;gap:7px}
+  .contacts svg{width:15px;height:15px;color:var(--muted);flex:none}
+  .salary{
+    margin-top:14px;font-size:13.5px;color:var(--ink-2);
+  }
+  .salary b{color:var(--ink)}
+
+  /* ---------- stats ---------- */
+  .stats{
+    display:grid;grid-template-columns:repeat(5,1fr);gap:1px;
+    background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  }
+  .stat{background:#fff;padding:14px 16px 13px}
+  .stat b{display:block;font-size:20px;line-height:1.1;letter-spacing:-.02em}
+  .stat span{display:block;margin-top:3px;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+
+  /* ---------- layout ---------- */
+  .body{display:grid;grid-template-columns:1fr 300px;gap:0}
+  .main{padding:28px 36px 34px 40px;min-width:0}
+  .side{padding:28px 28px 34px 24px;border-left:1px solid var(--line);background:linear-gradient(180deg,#fcfdff,#f8fafc)}
+
+  h2{
+    display:flex;align-items:center;gap:10px;
+    margin:0 0 14px;
+    font-size:12px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);
+  }
+  h2::after{content:"";flex:1;height:1px;background:var(--line)}
+  h2 .n{color:var(--accent);font-weight:800}
+
+  .about{margin:0 0 22px}
+  .about p{margin:0 0 8px;color:var(--ink-2);font-size:13.4px}
+  .about p:last-child{margin-bottom:0}
+  .about .linkline{margin-top:10px;font-size:13px;color:var(--muted)}
+  .about .linkline a{font-weight:650}
+
+  /* ---------- job ---------- */
+  .job{margin:0 0 24px;break-inside:avoid}
+  .job:last-child{margin-bottom:0}
+  .job-head{display:flex;gap:14px;justify-content:space-between;align-items:flex-start}
+  .job-title{margin:0;font-size:16px;font-weight:750;letter-spacing:-.01em}
+  .job-title .from{color:var(--muted);font-weight:500}
+  .job-org{margin:3px 0 0;font-size:13.5px;color:var(--ink-2)}
+  .job-org b{color:var(--ink);font-weight:650}
+  .job-org .sep{color:#cbd5e1;padding:0 6px}
+  .period{
+    flex:none;font-size:12.5px;color:var(--ink-2);font-weight:600;
+    background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:3px 9px;white-space:nowrap;
+  }
+  .products{
+    margin:10px 0 10px;padding:9px 12px;
+    background:var(--accent-soft);border-left:3px solid var(--accent);
+    border-radius:0 8px 8px 0;
+    font-size:12.8px;color:#1e293b;
+  }
+  .products b{color:#1e3a8a}
+  ul.bullets{margin:8px 0 0;padding:0;list-style:none}
+  ul.bullets li{position:relative;padding-left:16px;margin:5px 0;color:var(--ink-2);font-size:13.4px}
+  ul.bullets li::before{
+    content:"";position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;
+    background:var(--accent);opacity:.55;
+  }
+  ul.bullets li b{color:var(--ink);font-weight:650}
+
+  /* ---------- sidebar ---------- */
+  .card{margin:0 0 22px}
+  .card:last-child{margin-bottom:0}
+  .card h3{
+    margin:0 0 10px;font-size:11.5px;font-weight:750;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted);
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{
+    font-size:11.8px;font-weight:600;color:#1e293b;
+    background:#fff;border:1px solid var(--line);border-radius:7px;padding:3px 8px;
+  }
+  .chip.core{background:var(--accent-soft);border-color:#c7d2fe;color:#1e3a8a}
+  .skill-group{margin:0 0 12px}
+  .skill-group:last-child{margin-bottom:0}
+  .skill-label{font-size:11.5px;color:var(--muted);margin:0 0 5px;font-weight:600}
+  .kv{margin:0;font-size:13px;color:var(--ink-2)}
+  .kv b{color:var(--ink)}
+  .kv + .kv{margin-top:6px}
+  .note{font-size:12.2px;color:var(--muted);margin:8px 0 0}
+
+  /* ---------- footer ---------- */
+  .foot{
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    padding:16px 40px;border-top:1px solid var(--line);background:#fbfcfe;
+    font-size:11.5px;color:var(--muted);
+  }
+
+  /* ---------- print ---------- */
+  @page{size:A4;margin:10mm 11mm}
+  @media print{
+    body{background:#fff;font-size:9.2pt;line-height:1.45}
+    .page{max-width:none;margin:0;border-radius:0;box-shadow:none}
+    .head{padding:0 0 10px;background:#fff;border-bottom:1px solid #e2e8f0}
+    .head-top{gap:12px}
+    .name{font-size:25pt}
+    .role{font-size:11.5pt;margin-top:4px}
+    .contacts{margin-top:10px;font-size:9.2pt;gap:6px 16px}
+    .salary{margin-top:8px;font-size:9.2pt}
+    .badge{font-size:8.6pt;padding:4px 9px}
+    .stats{grid-template-columns:repeat(5,1fr);border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0}
+    .stat{padding:8px 10px}
+    .stat b{font-size:13pt}
+    .stat span{font-size:7.6pt}
+    .body{display:block}
+    .main{padding:14px 0 0}
+    .side{display:flex;flex-wrap:wrap;gap:0 20px;padding:12px 0 0;background:#fff;
+          border-left:0;border-top:1px solid #e2e8f0;margin-top:10px}
+    .side .card{width:calc(50% - 10px);break-inside:avoid}
+    h2{margin-bottom:9px;font-size:9pt}
+    .job{margin-bottom:11px;break-inside:auto}
+    .job-head{break-after:avoid}
+    ul.bullets li{break-inside:avoid}
+    h2{break-after:avoid}
+    .job-title{font-size:11pt}
+    .period{font-size:8.4pt;padding:2px 7px}
+    .products{margin:6px 0 7px;padding:6px 9px;font-size:8.6pt}
+    ul.bullets li{font-size:9pt;margin:3px 0}
+    .card{margin-bottom:12px}
+    .card h3{font-size:8.4pt;margin-bottom:6px}
+    .chip{font-size:8.2pt;padding:2px 6px}
+    .kv{font-size:8.8pt}
+    .note{font-size:8.2pt}
+    .foot{padding:8px 0;font-size:8pt}
+    a{color:inherit;text-decoration:none}
+    .badge{background:#fff;border-color:#cbd5e1}
+  }
+  @media screen and (max-width:860px){
+    .page{margin:0;border-radius:0}
+    .body{grid-template-columns:1fr}
+    .side{border-left:0;border-top:1px solid var(--line)}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .head,.main,.side{padding-left:22px;padding-right:22px}
+    .name{font-size:27px}
+  }
+
+  .head-right{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+  .lang{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+  .lang a{padding:4px 11px;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--muted)}
+  .lang a.active{background:var(--accent);color:#fff}
+  @media print{.lang{display:none}.head-right{gap:0}}
 </style>
 </head>
 <body>
@@ -228,7 +451,13 @@
         <h1 class="name">Малахов Александр Владимирович</h1>
         <p class="role">QA Engineer (Manual + API) <span>· middle</span></p>
       </div>
-      <div class="badge"><span class="dot"></span>Открыт к предложениям · удалённо</div>
+            <div class="head-right">
+        <div class="lang" role="group" aria-label="Язык / Language">
+          <a href="/" data-lang="ru" class="active">RU</a>
+          <a href="/en/" data-lang="en">EN</a>
+        </div>
+        <div class="badge"><span class="dot"></span>Открыт к предложениям · удалённо</div>
+      </div>
     </div>
 
     <div class="contacts">
@@ -447,5 +676,16 @@
   </footer>
 
 </div>
+<script>
+(function () {
+  try {
+    document.querySelectorAll('[data-lang]').forEach(function (a) {
+      a.addEventListener('click', function () { localStorage.setItem('lang', a.dataset.lang); });
+    });
+    var pref = localStorage.getItem('lang');
+    if (pref === 'en' && location.pathname === '/') location.replace('/en/');
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
